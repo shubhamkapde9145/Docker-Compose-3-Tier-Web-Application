@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_container
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    container_name: backend_container
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: database
+      DB_NAME: appdb
+      DB_USER: appuser
+      DB_PASSWORD: apppass123
+    depends_on:
+      - database
+
+  database:
+    image: mysql:8.0
+    container_name: db_container
+    restart: always
+    environment:
+      MYSQL_DATABASE: appdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass123
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3306:3306"
